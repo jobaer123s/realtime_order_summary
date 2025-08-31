@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <t t-name="realtime_order_summary.OrderSummaryModal">
+    <div class="modal-backdrop show"/>
+    <div class="modal d-block" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content shadow rounded-3">
+      <div class="modal-header bg-primary text-white rounded-top-3">
+        <h5 style="color:#fff" class="modal-title">Realtime Order Delivery Summary</h5>
+        <button type="button" class="btn-close btn-close-white" aria-label="Close" t-on-click="closeModal"/>
+
+      </div>
+      <div class="modal-body bg-light">
+        <t t-if="state.loading">
+          <div class="d-flex justify-content-center my-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+        </t>
+        <t t-else="">
+            <t t-if="Object.keys(this.groupedData).length">
+            <t t-foreach="Object.keys(this.groupedData)" t-as="deliveryName" t-key="deliveryName">
+              <h6 class="text-primary mt-3 mb-2 d-flex justify-content-between align-items-center">
+                <span>Delivery Ref: <t t-esc="deliveryName"/></span>
+                <span style="font-size: 15px;" class="badge bg-secondary text-capitalize">
+                  <t t-esc="this.groupedData[deliveryName].delivery_state"/>
+                </span>
+              </h6>
+              <div class="table-responsive rounded shadow-sm mb-4">
+                <table class="table table-bordered table-hover table-striped align-middle mb-0">
+                  <thead class="table-secondary text-center">
+                    <tr>
+                      <th style="text-align:left">Product</th>
+                      <th>Ordered Qty</th>
+                      <th>Delivered Qty</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-foreach="this.groupedData[deliveryName].lines" t-as="row" t-key="row.id">
+                      <tr>
+                        <td><t t-esc="row.product_name"/></td>
+                        <td class="text-center"><t t-esc="row.ordered_qty"/></td>
+                        <td class="text-center"><t t-esc="row.delivered_qty"/></td>
+                      </tr>
+                    </t>
+                  </tbody>
+                </table>
+              </div>
+            </t>
+          </t>
+          <t t-else="">
+            <div class="text-center text-muted py-4">No data available.</div>
+          </t>
+
+
+        </t>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  </t>
+
+</templates>

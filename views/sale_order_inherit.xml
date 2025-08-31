@@ -1,0 +1,27 @@
+<odoo>
+  <data>
+    <record id="view_order_form_inherit_order_summary" model="ir.ui.view">
+      <field name="name">sale.order.order.summary</field>
+      <field name="model">sale.order</field>
+      <field name="inherit_id" ref="sale.view_order_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//header" position="inside">
+          <button
+              name="action_show_order_summary"
+              type="object"
+              string="Order Summary"
+              class="oe_highlight"
+              icon="fa-list"
+          />
+        </xpath>
+      </field>
+    </record>
+
+<!--      <record model="ir.actions.client" id="dashboard">-->
+<!--        <field name="name">Order Summary</field>-->
+<!--        <field name="tag">realtime_order_summary.dashboard</field>-->
+<!--      </record>-->
+
+<!--      <menuitem name="Order Summary" id="realtime_order_summary.menu_order_summary" parent="sale.menu_sale_report" action="realtime_order_summary.dashboard" sequence="1"/>-->
+  </data>
+</odoo>
